@@ -1,0 +1,13 @@
+<div>
+    <p>Department Details Component</p>
+    <input type="text" [(ngModel)]="id" />
+
+    <button (click)="searchDepartment()"> Search </button>
+
+    <div *ngIf="department">
+        <p>department ID:{{ department.id }}</p>
+        <p>department Name:{{ department.name }}</p>
+        <p>department Description:{{ department.description }}</p>
+    </div>
+
+</div>

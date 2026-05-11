@@ -1,0 +1,57 @@
+<section class="home-page">
+  <div class="hero-panel">
+    <div class="hero-copy">
+      <p class="eyebrow">IBM EMS Workspace</p>
+      <h1>Employee operations, organized for fast HR work.</h1>
+      <p *ngIf="authService.isLoggedIn()">
+        Choose a section, run focused workflows, and keep department, role, project, and employee data moving.
+      </p>
+      <p *ngIf="!authService.isLoggedIn()">Login to access Departments, Roles, Projects, and Employees.</p>
+
+      <div class="hero-actions">
+        <a *ngIf="!authService.isLoggedIn()" routerLink="/login" class="primary-link">Login</a>
+        <a *ngIf="authService.isLoggedIn()" routerLink="/employees" class="primary-link">Open Employees</a>
+        <a *ngIf="authService.isLoggedIn()" routerLink="/departments" class="secondary-link">View Departments</a>
+      </div>
+    </div>
+
+    <div class="hero-stats" aria-label="Workspace overview">
+      <div>
+        <strong>4</strong>
+        <span>Modules</span>
+      </div>
+      <div>
+        <strong>15</strong>
+        <span>Actions</span>
+      </div>
+      <div>
+        <strong>Live</strong>
+        <span>API flow</span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="authService.isLoggedIn()" class="module-grid">
+    <article
+      class="module-card"
+      *ngFor="let module of modules"
+      [class.active]="activeModule === module.title"
+      [class]="'module-card accent-' + module.accent"
+      (click)="setActiveModule(module.title)"
+    >
+      <div class="card-topline">
+        <span>{{ module.metric }}</span>
+      </div>
+      <div>
+        <h2>{{ module.title }}</h2>
+        <p>{{ module.summary }}</p>
+      </div>
+
+      <div class="action-list">
+        <span *ngFor="let action of module.actions">{{ action }}</span>
+      </div>
+
+      <a [routerLink]="module.route" (click)="$event.stopPropagation()">Open {{ module.title }}</a>
+    </article>
+  </div>
+</section>

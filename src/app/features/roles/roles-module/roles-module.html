@@ -1,0 +1,75 @@
+<section class="module-page">
+  <div class="module-header">
+    <h1>Roles</h1>
+    <p>Maintain job roles, seniority levels, and responsibilities used across employee records.</p>
+  </div>
+
+  <div class="operation-grid">
+    <article
+      class="operation-card"
+      *ngFor="let operation of operations"
+      [class.active]="selectedOperation === operation.key"
+      (click)="selectOperation(operation.key)"
+    >
+      <h2>{{ operation.title }}</h2>
+      <p>{{ operation.description }}</p>
+    </article>
+  </div>
+
+  <form class="panel" *ngIf="selectedOperation === 'add'" (ngSubmit)="createRole()" #roleFormRef="ngForm">
+    <h2>Add Role</h2>
+    <p>Define a role that can be assigned to employees.</p>
+    <input type="text" name="name" [(ngModel)]="roleForm.name" required placeholder="Role Name" />
+    <input type="text" name="description" [(ngModel)]="roleForm.description" placeholder="Description" />
+    <input type="number" name="level" [(ngModel)]="roleForm.level" required min="1" max="10" placeholder="Level" />
+    <button type="submit" [disabled]="roleFormRef.invalid">Add Role</button>
+  </form>
+
+  <!-- <form class="panel" *ngIf="selectedOperation === 'update'" (ngSubmit)="updateRole()" #updateFormRef="ngForm">
+    <h2>Update Role</h2>
+    <p>Enter the role ID and new details to update the record.</p>
+    <input type="text" name="id" [(ngModel)]="updateForm.id" required placeholder="Role ID" />
+    <input type="text" name="name" [(ngModel)]="updateForm.name" placeholder="New Role Name" />
+    <input type="text" name="description" [(ngModel)]="updateForm.description" placeholder="New Description" />
+    <input type="number" name="level" [(ngModel)]="updateForm.level" min="1" max="10" placeholder="New Level" />
+    <button type="submit" [disabled]="updateFormRef.invalid">Update Role</button>
+  </form> -->
+<!-- 
+  <form class="panel" *ngIf="selectedOperation === 'fetch'" (ngSubmit)="fetchAllRoles()" #fetchFormRef="ngForm">
+    <h2>Fetch All Roles</h2>
+    <p>View a list of all roles currently defined in the system.</p>
+    <button type="submit">Fetch Roles</button>
+    <div *ngIf="roles && roles.length > 0">
+      <ul>
+        <li *ngFor="let role of roles">
+          {{ role.id }} - {{ role.name }} (Level {{ role.level }})
+        </li>
+      </ul>
+    </div>
+  </form> -->
+
+  <div class="panel" *ngIf="selectedOperation === 'id'">
+    <h2>Get Role By ID</h2>
+    <p>Enter the role ID to view its saved details.</p>
+    <input type="text" [(ngModel)]="id" placeholder="Role ID" />
+    <button (click)="searchRole()">Search</button>
+    <div *ngIf="role">
+      <p>ID: {{ role.id }}</p>
+      <p>Name: {{ role.name }}</p>
+      <p>Description: {{ role.description }}</p>
+      <p>Level: {{ role.level }}</p>
+    </div>
+  </div>
+
+
+
+  <div class="panel" *ngIf="selectedOperation === 'delete'">
+    <h2>Delete Role</h2>
+    <p>Enter the role ID to delete the record.</p>
+    <input type="text" [(ngModel)]="deleteId" placeholder="Role ID" />
+    <button (click)="deleteRole()">Delete</button>
+  </div>
+
+  <p class="message" *ngIf="message">{{ message }}</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+</section>

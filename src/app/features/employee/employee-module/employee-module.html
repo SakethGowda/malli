@@ -1,0 +1,103 @@
+<section class="module-page">
+  <div class="module-header">
+    <h1>Employees</h1>
+    <p>Manage employee onboarding, lookup, search, and removal from one focused workspace.</p>
+  </div>
+
+  <div class="operation-grid">
+    <article
+      class="operation-card"
+      *ngFor="let operation of operations"
+      [class.active]="selectedOperation === operation.key"
+      (click)="selectOperation(operation.key)"
+    >
+      <h2>{{ operation.title }}</h2>
+      <p>{{ operation.description }}</p>
+    </article>
+  </div>
+
+  <form class="panel" *ngIf="selectedOperation === 'add'" (ngSubmit)="createEmployee()" #employeeFormRef="ngForm">
+    <h2>Add Employee</h2>
+    <p>Enter the required profile details and link the employee to a department and role.</p>
+    <input type="text" name="firstName" [(ngModel)]="employeeForm.firstName" required placeholder="First Name" />
+    <input type="text" name="lastName" [(ngModel)]="employeeForm.lastName" required placeholder="Last Name" />
+    <input type="email" name="email" [(ngModel)]="employeeForm.email" required placeholder="Email" />
+    <input type="text" name="phone" [(ngModel)]="employeeForm.phone" placeholder="Phone" />
+    <input type="number" name="salary" [(ngModel)]="employeeForm.salary" required placeholder="Salary" />
+    <input type="date" name="hireDate" [(ngModel)]="employeeForm.hireDate" required />
+    <select name="status" [(ngModel)]="employeeForm.status" required>
+      <option value="ACTIVE">ACTIVE</option>
+      <option value="INACTIVE">INACTIVE</option>
+      <option value="TERMINATED">TERMINATED</option>
+    </select>
+    <input type="text" name="departmentId" [(ngModel)]="employeeForm.departmentId" required placeholder="Department ID" />
+    <input type="text" name="roleId" [(ngModel)]="employeeForm.roleId" required placeholder="Role ID" />
+    <button type="submit" [disabled]="employeeFormRef.invalid">Add Employee</button>
+  </form>
+
+  <div class="panel" *ngIf="selectedOperation === 'list'">
+    <h2>Get All Employees</h2>
+    <p>Fetch the latest employee list from the backend.</p>
+    <button (click)="getAll()">Get All Employees</button>
+    <table border="1" *ngIf="employees.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Department</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of employees">
+          <td>{{ emp.id }}</td>
+          <td>{{ emp.fullName || emp.firstName + ' ' + emp.lastName }}</td>
+          <td>{{ emp.email }}</td>
+          <td>{{ emp.status }}</td>
+          <td>{{ emp.departmentName || emp.departmentId }}</td>
+          <td>{{ emp.roleName || emp.roleId }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel" *ngIf="selectedOperation === 'id'">
+    <h2>Get Employee By ID</h2>
+    <p>Use the employee ID to view a single record.</p>
+    <input type="text" [(ngModel)]="id" placeholder="Employee ID" />
+    <button (click)="searchById()">Search</button>
+    <div *ngIf="employee">
+      <p>ID: {{ employee.id }}</p>
+      <p>Name: {{ employee.fullName || employee.firstName + ' ' + employee.lastName }}</p>
+      <p>Email: {{ employee.email }}</p>
+      <p>Phone: {{ employee.phone }}</p>
+      <p>Status: {{ employee.status }}</p>
+      <p>Department: {{ employee.departmentName || employee.departmentId }}</p>
+      <p>Role: {{ employee.roleName || employee.roleId }}</p>
+    </div>
+  </div>
+
+  <div class="panel" *ngIf="selectedOperation === 'name'">
+    <h2>Get Employee By Name</h2>
+    <p>Search by a full or partial employee name.</p>
+    <input type="text" [(ngModel)]="name" placeholder="Employee Name" />
+    <button (click)="searchByName()">Search</button>
+    <ul *ngIf="employeeMatches.length > 0">
+      <li *ngFor="let emp of employeeMatches">
+        {{ emp.fullName || emp.firstName + ' ' + emp.lastName }} - {{ emp.email }}
+      </li>
+    </ul>
+  </div>
+
+  <div class="panel" *ngIf="selectedOperation === 'delete'">
+    <h2>Delete Employee</h2>
+    <p>Provide an employee ID to delete or terminate the record.</p>
+    <input type="text" [(ngModel)]="deleteId" placeholder="Employee ID" />
+    <button (click)="deleteEmployee()">Delete</button>
+  </div>
+
+  <p class="message" *ngIf="message">{{ message }}</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+</section>

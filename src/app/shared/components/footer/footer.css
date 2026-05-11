@@ -1,0 +1,22 @@
+.site-footer {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.74);
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+.site-footer span + span {
+  color: var(--text);
+  font-weight: 700;
+}
+
+body.dark-mode .site-footer {
+  background: rgba(23, 32, 51, 0.72);
+}

@@ -1,0 +1,9 @@
+<div>
+    <p>Department Delete Component</p>
+    <input type="text" [(ngModel)]="id" placeholder="Department ID" />
+
+    <button (click)="deleteDepartment()">Delete</button>
+
+    <p *ngIf="message">{{ message }}</p>
+    <p *ngIf="error">{{ error }}</p>
+</div>

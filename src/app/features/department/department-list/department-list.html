@@ -1,0 +1,22 @@
+<div>
+  <h1>Department List Component</h1>
+
+  <button (click)="getAll()">Get Departments</button>
+
+  <!-- Show table only after data is loaded -->
+  <table border="1" *ngIf="departments && departments.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let dept of departments">
+        <td>{{ dept.id }}</td>
+        <td>{{ dept.name }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

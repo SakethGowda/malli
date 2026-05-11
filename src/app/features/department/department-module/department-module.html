@@ -1,0 +1,21 @@
+<section class="department-module">
+  <div class="module-header">
+    <div>
+      <h1>Departments</h1>
+      <p>Create department records, review existing teams, search by ID, or remove old departments.</p>
+    </div>
+  </div>
+
+  <div class="operation-grid">
+    <article
+      class="operation-card"
+      *ngFor="let operation of operations"
+      [class.active]="activeOperation === operation.title"
+      (click)="setActiveOperation(operation.title)"
+    >
+      <h2>{{ operation.title }}</h2>
+      <p>{{ operation.description }}</p>
+      <a [routerLink]="operation.route" (click)="$event.stopPropagation()">Open</a>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+<nav class="site-nav">
+  <a routerLink="/home" class="brand" aria-label="IBM EMS Home">
+    <img src="ibm-logo.png" alt="IBM logo" />
+    <span>Employee Management</span>
+  </a>
+  <div class="nav-links">
+    <ng-container *ngIf="!authService.isLoggedIn()">
+      <a routerLink="/login" routerLinkActive="active-link">Login</a>
+    </ng-container>
+    <ng-container *ngIf="authService.isLoggedIn()">
+      <a routerLink="/departments" routerLinkActive="active-link">Departments</a>
+      <a routerLink="/roles" routerLinkActive="active-link">Roles</a>
+      <a routerLink="/projects" routerLinkActive="active-link">Projects</a>
+      <a routerLink="/employees" routerLinkActive="active-link">Employees</a>
+      <button type="button" class="logout-button" (click)="logout()">Logout</button>
+    </ng-container>
+  </div>
+</nav>

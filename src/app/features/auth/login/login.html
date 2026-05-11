@@ -1,0 +1,53 @@
+<section class="login-page">
+  <div class="login-copy">
+    <p class="eyebrow">Secure access</p>
+    <h1>Sign in to IBM EMS</h1>
+    <p>Manage departments, roles, projects, and employees from one focused workspace.</p>
+
+    <div class="login-highlights">
+      <span>Protected API access</span>
+      <span>HR operations dashboard</span>
+      <span>Employee data controls</span>
+    </div>
+  </div>
+
+  <form class="login-form" [formGroup]="loginForm" (ngSubmit)="login()">
+    <div class="form-header">
+      <h2>Login</h2>
+      <button type="button" class="demo-button" (click)="useDemoCredentials()">Use demo</button>
+    </div>
+
+    <label>
+      Username
+      <input formControlName="username" placeholder="Enter username" autocomplete="username" />
+    </label>
+    <p class="field-error" *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+      Username is required
+    </p>
+
+    <label>
+      Password
+      <div class="password-field">
+        <input
+          formControlName="password"
+          [type]="showPassword ? 'text' : 'password'"
+          placeholder="Enter password"
+          autocomplete="current-password"
+        />
+        <button type="button" (click)="togglePassword()">
+          {{ showPassword ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+    </label>
+    <p class="field-error" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+      Password is required
+    </p>
+
+    <button type="submit" [disabled]="loginForm.invalid || isSubmitting">
+      {{ isSubmitting ? 'Signing in...' : 'Login' }}
+    </button>
+
+    <p class="message" *ngIf="message">{{ message }}</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </form>
+</section>

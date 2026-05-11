@@ -1,0 +1,86 @@
+<section class="module-page">
+  <div class="module-header">
+    <h1>Projects</h1>
+    <p>Manage project records, timelines, and status updates for employee assignments.</p>
+  </div>
+
+  <div class="operation-grid">
+    <article
+      class="operation-card"
+      *ngFor="let operation of operations"
+      [class.active]="selectedOperation === operation.key"
+      (click)="selectOperation(operation.key)"
+    >
+      <h2>{{ operation.title }}</h2>
+      <p>{{ operation.description }}</p>
+    </article>
+  </div>
+
+  <form class="panel" *ngIf="selectedOperation === 'add'" (ngSubmit)="createProject()" #projectFormRef="ngForm">
+    <h2>Add Project</h2>
+    <p>Create a new project with a clear status and schedule.</p>
+    <input type="text" name="name" [(ngModel)]="projectForm.name" required placeholder="Project Name" />
+    <input type="text" name="description" [(ngModel)]="projectForm.description" placeholder="Description" />
+    <input type="date" name="startDate" [(ngModel)]="projectForm.startDate" required />
+    <input type="date" name="endDate" [(ngModel)]="projectForm.endDate" />
+    <select name="status" [(ngModel)]="projectForm.status" required>
+      <option value="PLANNED">PLANNED</option>
+      <option value="ACTIVE">ACTIVE</option>
+      <option value="ON_HOLD">ON_HOLD</option>
+      <option value="COMPLETED">COMPLETED</option>
+      <option value="CANCELLED">CANCELLED</option>
+    </select>
+    <button type="submit" [disabled]="projectFormRef.invalid">Add Project</button>
+  </form>
+
+  <div class="panel" *ngIf="selectedOperation === 'list'">
+    <h2>Get All Projects</h2>
+    <p>Fetch all projects from the backend.</p>
+    <button (click)="getAll()">Get All Projects</button>
+    <table border="1" *ngIf="projects.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of projects">
+          <td>{{ item.id }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.status }}</td>
+          <td>{{ item.startDate }}</td>
+          <td>{{ item.endDate }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel" *ngIf="selectedOperation === 'id'">
+    <h2>Get Project By ID</h2>
+    <p>Enter the project ID to inspect one project.</p>
+    <input type="text" [(ngModel)]="id" placeholder="Project ID" />
+    <button (click)="searchProject()">Search</button>
+    <div *ngIf="project">
+      <p>ID: {{ project.id }}</p>
+      <p>Name: {{ project.name }}</p>
+      <p>Description: {{ project.description }}</p>
+      <p>Status: {{ project.status }}</p>
+      <p>Start Date: {{ project.startDate }}</p>
+      <p>End Date: {{ project.endDate }}</p>
+    </div>
+  </div>
+
+  <div class="panel" *ngIf="selectedOperation === 'delete'">
+    <h2>Delete Project</h2>
+    <p>Enter the project ID to delete the record.</p>
+    <input type="text" [(ngModel)]="deleteId" placeholder="Project ID" />
+    <button (click)="deleteProject()">Delete</button>
+  </div>
+
+  <p class="message" *ngIf="message">{{ message }}</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+</section>

@@ -1,0 +1,87 @@
+
+<form
+  (ngSubmit)="createDepartment()"
+  #deptForm="ngForm"
+>
+
+    <h2>Create Department</h2>
+
+    <div class="form-group">
+
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="department.name"
+          required
+          #name="ngModel"
+          placeholder="Department Name"
+        />
+
+        <p
+          class="error"
+          *ngIf="name.invalid && name.touched"
+        >
+          Department name is required
+        </p>
+
+        <input
+          type="text"
+          name="description"
+          [(ngModel)]="department.description"
+          required
+          #desc="ngModel"
+          placeholder="Department Description"
+        />
+
+        <p
+          class="error"
+          *ngIf="desc.invalid && desc.touched"
+        >
+          Description is required
+        </p>
+
+        <button
+          type="submit"
+          [disabled]="deptForm.invalid"
+        >
+          Create
+        </button>
+
+        <p class="message">
+          {{message}}
+        </p>
+
+        <p class="error" *ngIf="error">
+          {{error}}
+        </p>
+
+    </div>
+
+</form>
+
+<!-- <div>
+    <h1>Create New Department</h1>
+    <div>
+        <h2>Create Department</h2>
+
+        <div>
+            <label>Name:</label>
+            <input type="text" [(ngModel)]="department.name" />
+        </div>
+
+        <div>
+            <label>Description:</label>
+            <input type="text" [(ngModel)]="department.description" />
+        </div>
+
+        <br />
+
+        <button (click)="createDepartment()">Create</button>
+
+        <hr />
+
+        <p *ngIf="message">{{ message }}</p>
+
+        <p *ngIf="error" style="color: red;">{{ error }}</p>
+    </div>
+</div> -->
